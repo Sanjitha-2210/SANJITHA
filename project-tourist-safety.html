@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Tourist Safety System - Sanjitha E</title>
+  <meta name="description" content="AI-based tourist safety system using Geo-Fencing for real-time location tracking and emergency alerts." />
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#0f1720;
+      --muted:#9aa6b2;
+      --accent:#8a3ffc;
+      --text: #e6eef6;
+      --max-width:1000px;
+      --sans: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;padding:0}
+    body{
+      font-family:var(--sans);
+      background:radial-gradient(1200px 600px at 10% 10%, rgba(138,63,252,0.08), transparent 5%), 
+                 radial-gradient(1000px 500px at 90% 90%, rgba(0,210,255,0.025), transparent 8%), var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+    .container{max-width:var(--max-width);margin:0 auto;padding:40px 24px}
+    
+    /* Animations */
+    @keyframes fadeInUp{
+      from{opacity:0;transform:translateY(30px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    @keyframes fadeIn{
+      from{opacity:0}
+      to{opacity:1}
+    }
+    @keyframes slideInLeft{
+      from{opacity:0;transform:translateX(-30px)}
+      to{opacity:1;transform:translateX(0)}
+    }
+    @keyframes scaleIn{
+      from{opacity:0;transform:scale(0.9)}
+      to{opacity:1;transform:scale(1)}
+    }
+    @keyframes shimmer{
+      0%{background-position:200% 0}
+      100%{background-position:-200% 0}
+    }
+    
+    /* Header */
+    .back-btn{
+      display:inline-flex;align-items:center;gap:8px;padding:10px 18px;
+      background:linear-gradient(90deg,rgba(138,63,252,0.1),rgba(63,201,255,0.05));
+      border:1px solid rgba(138,63,252,0.2);border-radius:8px;
+      color:var(--accent);text-decoration:none;font-weight:600;
+      transition:all 0.2s ease;margin-bottom:32px;
+    }
+    .back-btn:hover{
+      background:linear-gradient(90deg,rgba(138,63,252,0.15),rgba(63,201,255,0.08));
+      transform:translateX(-4px);
+    }
+    
+    /* Hero Section */
+    .hero-section{
+      background:linear-gradient(135deg, rgba(138,63,252,0.08), rgba(63,201,255,0.04));
+      border-radius:16px;padding:48px 32px;margin-bottom:48px;
+      border:1px solid rgba(255,255,255,0.08);
+      animation:fadeInUp 0.6s ease-out;
+      position:relative;overflow:hidden;
+    }
+    .hero-section::before{
+      content:'';position:absolute;top:0;left:0;right:0;height:2px;
+      background:linear-gradient(90deg,transparent,var(--accent),transparent);
+      animation:shimmer 3s linear infinite;background-size:200% 100%;
+    }
+    .hero-section h1{
+      font-size:38px;margin:0 0 16px 0;
+      background:linear-gradient(135deg, var(--accent), #3fc9ff);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+      background-clip:text;
+      animation:fadeIn 0.8s ease-out 0.2s both;
+    }
+    .tagline{font-size:18px;color:var(--muted);margin:0 0 24px 0;animation:fadeIn 0.8s ease-out 0.3s both}
+    .meta-bar{
+      display:flex;gap:24px;flex-wrap:wrap;align-items:center;
+      padding:16px 0;border-top:1px solid rgba(255,255,255,0.08);
+      margin-top:20px;animation:fadeIn 0.8s ease-out 0.4s both;
+    }
+    .meta-item{
+      display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;
+      transition:transform 0.2s ease,color 0.2s ease;
+    }
+    .meta-item:hover{transform:translateY(-2px);color:var(--accent)}
+    .meta-item svg{width:18px;height:18px;stroke:var(--accent);transition:transform 0.2s ease}
+    .meta-item:hover svg{transform:rotate(5deg)}
+    
+    /* Content Sections */
+    .content-section{
+      background:var(--card);border-radius:16px;padding:32px;
+      margin-bottom:32px;border:1px solid rgba(255,255,255,0.06);
+      animation:fadeInUp 0.6s ease-out both;
+      transition:transform 0.3s ease,box-shadow 0.3s ease,border-color 0.3s ease;
+    }
+    .content-section:hover{
+      transform:translateY(-4px);
+      box-shadow:0 8px 32px rgba(138,63,252,0.15);
+      border-color:rgba(138,63,252,0.2);
+    }
+    .content-section h2{
+      font-size:24px;margin:0 0 20px 0;color:var(--text);
+      display:flex;align-items:center;gap:12px;
+    }
+    .content-section h2::before{
+      content:'';width:4px;height:24px;
+      background:linear-gradient(135deg, var(--accent), #3fc9ff);
+      border-radius:2px;
+      animation:scaleIn 0.4s ease-out;
+    }
+    .content-section p{color:var(--muted);line-height:1.8;margin:0 0 16px 0;animation:fadeIn 0.5s ease-out}
+    .content-section ul{padding-left:24px;margin:16px 0}
+    .content-section li{
+      color:var(--text);margin-bottom:12px;line-height:1.7;
+      transition:transform 0.2s ease,color 0.2s ease;
+      animation:slideInLeft 0.4s ease-out both;
+    }
+    .content-section li:nth-child(1){animation-delay:0.1s}
+    .content-section li:nth-child(2){animation-delay:0.15s}
+    .content-section li:nth-child(3){animation-delay:0.2s}
+    .content-section li:nth-child(4){animation-delay:0.25s}
+    .content-section li:nth-child(5){animation-delay:0.3s}
+    .content-section li:nth-child(6){animation-delay:0.35s}
+    .content-section li:hover{transform:translateX(8px);color:var(--accent)}
+    
+    /* Tech Stack */
+    .tech-grid{
+      display:grid;grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));
+      gap:16px;margin-top:20px;
+    }
+    .tech-badge{
+      padding:16px;background:linear-gradient(135deg, rgba(138,63,252,0.08), rgba(63,201,255,0.04));
+      border:1px solid rgba(138,63,252,0.15);border-radius:12px;
+      text-align:center;font-weight:600;color:var(--accent);
+      transition:all 0.3s ease;
+      animation:scaleIn 0.4s ease-out both;position:relative;overflow:hidden;
+    }
+    .tech-badge::after{
+      content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+      background:linear-gradient(90deg,transparent,rgba(138,63,252,0.2),transparent);
+      transition:left 0.5s ease;
+    }
+    .tech-badge:hover::after{left:100%}
+    .tech-badge:hover{
+      transform:translateY(-8px) scale(1.05);
+      background:linear-gradient(135deg, rgba(138,63,252,0.15), rgba(63,201,255,0.08));
+      border-color:rgba(138,63,252,0.4);
+      box-shadow:0 8px 24px rgba(138,63,252,0.3);
+    }
+    
+    /* Demo Video */
+    .video-container{
+      position:relative;padding-bottom:50%;height:0;overflow:hidden;
+      border-radius:12px;margin:24px auto;background:#000;
+      max-width:750px;
+    }
+    .video-container iframe,
+    .video-container video{
+      position:absolute;top:0;left:0;width:100%;height:100%;
+      border:0;border-radius:12px;
+    }
+    .video-placeholder{
+      display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg, rgba(138,63,252,0.1), rgba(63,201,255,0.05));
+      border:2px dashed rgba(138,63,252,0.3);border-radius:12px;
+      padding:80px 20px;color:var(--muted);text-align:center;
+    }
+    
+    /* Links */
+    .links-section{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+    .btn{
+      padding:12px 24px;border-radius:10px;text-decoration:none;
+      font-weight:600;display:inline-flex;align-items:center;gap:8px;
+      transition:all 0.3s ease;position:relative;overflow:hidden;
+      animation:scaleIn 0.4s ease-out both;
+    }
+    .btn::before{
+      content:'';position:absolute;top:50%;left:50%;width:0;height:0;
+      border-radius:50%;background:rgba(255,255,255,0.1);
+      transition:width 0.6s ease,height 0.6s ease,top 0.6s ease,left 0.6s ease;
+    }
+    .btn:hover::before{width:300px;height:300px;top:calc(50% - 150px);left:calc(50% - 150px)}
+    .btn svg{transition:transform 0.3s ease}
+    .btn:hover svg{transform:scale(1.2) rotate(5deg)}
+    .btn-primary{
+      background:linear-gradient(90deg,var(--accent), #3fc9ff);
+      color:#fff;
+    }
+    .btn-primary:hover{
+      transform:translateY(-4px) scale(1.05);
+      box-shadow:0 12px 32px rgba(138,63,252,0.4);
+    }
+    .btn-secondary{
+      background:transparent;border:1px solid rgba(255,255,255,0.12);
+      color:var(--text);
+    }
+    .btn-secondary:hover{
+      background:rgba(138,63,252,0.15);border-color:rgba(138,63,252,0.4);
+      transform:translateY(-4px);box-shadow:0 8px 24px rgba(138,63,252,0.2);
+    }
+    
+    /* Challenge Cards */
+    .challenge-grid{display:grid;gap:20px;margin-top:20px}
+    .challenge-card{
+      background:linear-gradient(135deg, rgba(255,100,100,0.05), rgba(255,150,50,0.03));
+      border-left:4px solid #ff6464;padding:20px;border-radius:8px;
+      animation:fadeInUp 0.5s ease-out both;
+      transition:transform 0.3s ease,box-shadow 0.3s ease,border-color 0.3s ease;
+    }
+    .challenge-card:nth-child(1){animation-delay:0.1s}
+    .challenge-card:nth-child(2){animation-delay:0.2s}
+    .challenge-card:nth-child(3){animation-delay:0.3s}
+    .challenge-card:nth-child(4){animation-delay:0.4s}
+    .challenge-card:hover{
+      transform:translateX(8px);
+      box-shadow:0 8px 24px rgba(255,100,100,0.2);
+      border-left-width:6px;
+    }
+    .challenge-card h3{margin:0 0 8px 0;color:#ff8888;font-size:18px;transition:color 0.2s ease}
+    .challenge-card:hover h3{color:#ffaaaa}
+    .solution{
+      margin-top:12px;padding-top:12px;
+      border-top:1px solid rgba(255,255,255,0.08);
+    }
+    .solution strong{color:#88ff88}
+    
+    @media (max-width:768px){
+      .hero-section{padding:32px 20px}
+      .hero-section h1{font-size:28px}
+      .content-section{padding:24px 20px}
+      .meta-bar{gap:16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index2.html#projects" class="back-btn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      Back to Portfolio
+    </a>
+    
+    <!-- Hero Section -->
+    <div class="hero-section">
+      <h1>Smart Tourist Safety System</h1>
+      <p class="tagline">AI-powered safety solution using Geo-Fencing for real-time location tracking, unsafe-zone detection, and instant emergency alerts</p>
+      
+      <div class="meta-bar">
+        <div class="meta-item">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          2025
+        </div>
+        <div class="meta-item">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Team Project
+        </div>
+        <div class="meta-item">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          Real-Time Project
+        </div>
+      </div>
+    </div>
+    
+    <!-- Overview -->
+    <div class="content-section">
+      <h2>Project Overview</h2>
+      <p>
+        The Smart Tourist Safety System enhances tourist security through Aadhaar-based identity verification, AI-driven assistance, and real-time safety insights. It enables tourists to get instant help via text/image queries, location-based alerts, and emergency contacts. The system ensures secure travel experiences with seamless digital onboarding and smart safety monitoring.
+      </p>
+    </div>
+    
+    <!-- Problem Statement -->
+    <div class="content-section">
+      <h2>Problem Statement</h2>
+      <p>
+        Tourists often face identity-related risks, lack of local safety awareness, and slow access to emergency help. This system solves these issues by verifying identities through Aadhaar KYC, providing real-time safety support, and acting as an AI companion for tourists.
+      </p>
+    </div>
+    
+    <!-- Technologies Used -->
+    <div class="content-section">
+      <h2>Technologies Used</h2>
+      <div class="tech-grid">
+        <div class="tech-badge">Gemini AI</div>
+        <div class="tech-badge">Aadhaar KYC API</div>
+        <div class="tech-badge">FastAPI</div>
+        <div class="tech-badge">React Native</div>
+        <div class="tech-badge">Google Maps API</div>
+        <div class="tech-badge">PostgreSQL</div>
+        <div class="tech-badge">PostGIS</div>
+        <div class="tech-badge">AWS</div>
+        <div class="tech-badge">AI Image Analysis</div>
+      </div>
+    </div>
+    
+    <!-- Key Features -->
+    <div class="content-section">
+      <h2>Key Features</h2>
+      <ul>
+        <li><strong>Aadhaar-based KYC Verification:</strong> Secure onboarding with UIDAI Aadhaar authentication for identity verification</li>
+        <li><strong>AI Assistant:</strong> Text and image query support for safety tips, local guidance, and instant help</li>
+        <li><strong>Geo-fenced Safety Alerts:</strong> Real-time location-based warnings when entering unsafe zones</li>
+        <li><strong>Nearby Emergency Services:</strong> Quick access to police stations, hospitals, and help centers</li>
+        <li><strong>Image Safety Analysis:</strong> AI-powered detection of unsafe areas, crowd density, and potential threats</li>
+        <li><strong>Travel Logs & Check-ins:</strong> Track journey and maintain safety records</li>
+        <li><strong>Threat Detection:</strong> AI models analyze surroundings and provide instant security insights</li>
+        <li><strong>Emergency Routing:</strong> Optimized shortest-path navigation to emergency services</li>
+      </ul>
+    </div>
+    
+    <!-- Demo Video -->
+    <div class="content-section">
+      <h2>Demo Video</h2>
+      <div class="video-container">
+        <iframe src="https://drive.google.com/file/d/12T1omg78C3KC2Ig51dgyN5Il4-r6qAWR/preview" allow="autoplay"></iframe>
+      </div>
+    </div>
+    
+    <!-- Challenges & Solutions -->
+    <div class="content-section">
+      <h2>Challenges & Solutions</h2>
+      <div class="challenge-grid">
+        <div class="challenge-card">
+          <h3>🔐 Challenge: Aadhaar API Integration Complexity</h3>
+          <p>Handling sensitive identity data and integrating UIDAI authentication securely.</p>
+          <div class="solution">
+            <strong>Solution:</strong> Implemented secure token-based UIDAI authentication with encryption to handle sensitive data safely.
+          </div>
+        </div>
+        
+        <div class="challenge-card">
+          <h3>🤖 Challenge: Accurate Real-time Safety Analysis</h3>
+          <p>Analyzing surroundings instantly and providing accurate safety recommendations.</p>
+          <div class="solution">
+            <strong>Solution:</strong> Used AI image models combined with GPS heatmaps to analyze surroundings and provide instant alerts.
+          </div>
+        </div>
+        
+        <div class="challenge-card">
+          <h3>🗺️ Challenge: Emergency Mapping and Shortest-Route Navigation</h3>
+          <p>Providing fastest route to emergency services during critical situations.</p>
+          <div class="solution">
+            <strong>Solution:</strong> Optimized Google Maps API with custom routing algorithms for quick emergency directions.
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Results & Impact -->
+    <div class="content-section">
+      <h2>Results & Impact</h2>
+      <p><strong>Technical Accomplishments:</strong></p>
+      <ul>
+        <li>Successfully integrated UIDAI Aadhaar KYC API with secure encryption</li>
+        <li>Built an AI assistant capable of handling text and image queries</li>
+        <li>Implemented real-time GPS geofencing and dynamic safety alerts</li>
+        <li>Developed AI-based image safety analysis (crowd density, hazards, unsafe zones)</li>
+        <li>Created a cloud-based backend with scalable APIs (FastAPI + PostgreSQL)</li>
+        <li>Integrated Google Maps API for emergency routing and location intelligence</li>
+      </ul>
+      
+      <p><strong>Key Learnings:</strong></p>
+      <ul>
+        <li>Importance of secure identity verification when handling sensitive data (Aadhaar KYC)</li>
+        <li>How AI + real-time GPS data can significantly improve tourist safety</li>
+        <li>Understood best practices for building scalable cloud APIs and handling high-traffic queries</li>
+        <li>Improved skills in AI image analysis, safety detection, and integrating vision models</li>
+      </ul>
+    </div>
+    
+    <!-- Links -->
+    <div class="content-section">
+      <h2>Project Links</h2>
+      <div class="links-section">
+        <a href="#" class="btn btn-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>
+          </svg>
+          Live Demo
+        </a>
+        <a href="https://github.com/Shridhanya-Gomathinayagam/SIH-Tourist" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+          </svg>
+          GitHub Repo
+        </a>
+        <a href="#" class="btn btn-secondary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
+          </svg>
+          Research Paper
+        </a>
+      </div>
+    </div>
+    
+  </div>
+</body>
+</html>

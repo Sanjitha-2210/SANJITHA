@@ -1,0 +1,188 @@
+{
+  "personal_info": {
+    "name": "Sanjitha E",
+    "title": "Full-Stack Developer",
+    "location": "India",
+    "tagline": "I turn ideas into polished products",
+    "description": "I build full-stack web apps, AI experiments, and creative interfaces. I love clean UX, fast performance and the delight of ship-ready projects.",
+    "about": "Hello! I'm a dedicated student and aspiring developer who enjoys learning new technologies and applying them in real projects. I believe in consistent improvement, creativity, and building things that help people. My portfolio showcases the projects that shaped my learning journey. I focus on frontend & UX, backend services, and small AI/ML experiments.",
+    "work_areas": [
+      "AI & Machine Learning Applications",
+      "Full-Stack Web Development",
+      "Smart Systems & Real-Time Projects",
+      "Hackathon & Competition Projects"
+    ],
+    "stats": {
+      "projects": "8+",
+      "certifications": "3",
+      "hackathon_wins": "1"
+    }
+  },
+  "education": [
+    {
+      "degree": "B.E. Computer Science Engineering (AI & ML)",
+      "institution": "KPR Institute of Engineering and Technology, Coimbatore",
+      "period": "2024 – 2028",
+      "cgpa": "8.7/10",
+      "specialization": "AI & ML"
+    },
+    {
+      "degree": "HSC — Mathematics with Computer Science",
+      "institution": "Perambalur Govt Model School, Perambalur",
+      "period": "2022 – 2024",
+      "percentage": "88.5%",
+      "subjects": ["Mathematics", "Computer Science"]
+    }
+  ],
+  "skills": {
+    "frontend": ["HTML", "CSS", "Vite", "JavaScript", "UI/UX"],
+    "backend": ["Python", "FastAPI", "ElasticSearch", "Celery"],
+    "database": ["Redis", "PostgreSQL", "PostGIS"],
+    "tools": ["VS Code", "Docker", "GitHub"],
+    "ml": ["Machine Learning", "Scikit-Learn", "Pandas", "NumPy", "Matplotlib", "Seaborn", "Linear Regression", "Jupyter Notebook"],
+    "ai": ["Gemini AI", "AI Image Analysis"],
+    "other": ["React Native", "Google Maps API", "AWS", "AWS S3", "Cloudinary", "SQLAlchemy", "Alembic", "JWT", "OAuth2", "WebSockets"]
+  },
+  "projects": [
+    {
+      "title": "Smart Tourist Safety System",
+      "year": "2025",
+      "type": "Team Project",
+      "category": "Real-Time Project",
+      "technologies": ["Gemini AI", "Aadhaar KYC API", "FastAPI", "React Native", "Google Maps API", "PostgreSQL", "PostGIS", "AWS", "AI Image Analysis"],
+      "description": "AI-powered tourist safety platform combining Aadhaar-based KYC verification with real-time location tracking and intelligent threat detection. Built for a national-level hackathon to enhance tourist security through geo-fencing technology.",
+      "overview": "An AI-powered tourist safety platform that combines Aadhaar-based KYC verification with real-time location tracking and intelligent threat detection. The system uses Gemini AI for natural language assistance and image analysis, while PostGIS enables sophisticated geo-fencing and emergency routing.",
+      "problem": "Tourists face safety challenges in unfamiliar locations with limited access to emergency services and real-time threat information. Traditional safety systems lack AI-powered assistance and fail to provide proactive geo-fence based alerts.",
+      "features": [
+        "Aadhaar KYC Verification: Secure tourist registration via government-issued Aadhaar API",
+        "AI Assistant (Text & Image): Gemini-powered chatbot for travel queries and image-based location/object recognition",
+        "Geo-Fencing & Safe Zones: Real-time monitoring with alerts when entering unsafe areas",
+        "Emergency Services Integration: One-tap SOS with automatic location sharing to authorities",
+        "AI Image Analysis: Upload photos to get landmark info, safety tips, and location details",
+        "Travel Logs & History: Track visited places with timestamps and safety scores",
+        "Real-Time Threat Detection: AI analyzes news/social media for location-based alerts",
+        "Emergency Route Mapping: PostGIS calculates fastest routes to hospitals/police stations"
+      ],
+      "challenges": [
+        "Aadhaar API Integration: Navigated government API authentication and sandbox testing",
+        "Real-Time Safety Analysis: Built efficient geo-spatial queries with PostGIS indexing",
+        "Emergency Mapping: Optimized route calculation using PostGIS spatial functions"
+      ],
+      "github": "https://github.com/Shridhanya-Gomathinayagam/SIH-Tourist",
+      "demo_video": "https://drive.google.com/file/d/12T1omg78C3KC2Ig51dgyN5Il4-r6qAWR/preview"
+    },
+    {
+      "title": "Blog Platform - PhobosQ",
+      "year": "2025",
+      "type": "Internship Project",
+      "category": "Team",
+      "technologies": ["FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic", "Redis", "Celery", "AWS S3", "Elasticsearch", "JWT", "OAuth2", "WebSockets", "Docker", "Cloudinary"],
+      "description": "Production-ready blog backend system featuring Aadhaar KYC integration, AI-powered writing assistance, and real-time collaboration. Built with FastAPI for high-performance API operations and background task processing.",
+      "overview": "A production-ready blog backend built with FastAPI, featuring Aadhaar KYC integration, AI-powered writing assistance, and real-time collaboration. The system handles authentication, media management, search, and background tasks at scale.",
+      "problem": "Modern blogging platforms need secure authentication, real-time collaboration, intelligent search, and efficient media handling. Traditional solutions struggle with background task processing and real-time features.",
+      "features": [
+        "Authentication & Authorization: JWT + OAuth2 implementation with role-based access control",
+        "User Profile Management: Complete CRUD operations with image uploads to Cloudinary/AWS S3",
+        "Blog CRUD Operations: Full lifecycle management with SQLAlchemy ORM and Alembic migrations",
+        "Media Management: Integrated AWS S3 and Cloudinary for scalable image/video storage",
+        "Comments System: Nested comments with real-time updates via WebSockets",
+        "Advanced Search: Elasticsearch integration for full-text search with filters and ranking",
+        "Real-Time Notifications: WebSocket-powered instant updates for comments and likes",
+        "Background Tasks: Celery + Redis for email notifications, image processing, and analytics"
+      ],
+      "challenges": [
+        "Elasticsearch Integration: Designed efficient indexing strategy with custom analyzers for blog search",
+        "Celery + Redis Setup: Configured task queues for email dispatch and image optimization workflows",
+        "JWT + OAuth2 Security: Implemented token refresh mechanism with Redis-based session management"
+      ]
+    },
+    {
+      "title": "Salary Prediction System",
+      "year": "2024",
+      "type": "Individual Project",
+      "category": "Machine Learning",
+      "technologies": ["Python", "Pandas", "NumPy", "Scikit-Learn", "Matplotlib", "Seaborn", "Linear Regression", "Jupyter Notebook"],
+      "description": "Machine learning system predicting job salaries using Linear Regression. Features comprehensive data preprocessing, feature engineering, and model evaluation with visualization.",
+      "overview": "A machine learning system that predicts job salaries based on years of experience using Linear Regression. The project demonstrates end-to-end ML pipeline development with data preprocessing, feature engineering, model training, and comprehensive evaluation.",
+      "problem": "Job seekers and HR professionals need accurate salary predictions based on experience levels. Manual estimation is time-consuming and often inaccurate across different industries and regions.",
+      "features": [
+        "Data Preprocessing: Cleaned and validated salary datasets with missing value handling",
+        "ML Pipeline: Complete workflow from data loading to model deployment",
+        "Accuracy Evaluation: Measured performance using R² Score, MAE, and RMSE metrics",
+        "Visual Analysis: Matplotlib/Seaborn plots showing salary vs experience trends",
+        "Prediction Engine: Real-time salary estimation based on years of experience input",
+        "Feature Engineering: Created polynomial features and interaction terms",
+        "OneHotEncoder: Handled categorical variables (job title, location, company size)",
+        "StandardScaler: Normalized features for better model convergence"
+      ],
+      "challenges": [
+        "Mixed Data Types: Used ColumnTransformer to handle numeric and categorical features separately",
+        "Categorical Encoding: Implemented OneHotEncoder for job titles and locations with high cardinality",
+        "Feature Imbalance: Applied StandardScaler to normalize salary ranges across industries",
+        "Overfitting Prevention: Split data into train/test sets and compared metrics to detect overfitting"
+      ],
+      "results": [
+        "Achieved good R² score indicating strong correlation between experience and salary",
+        "Low MAE and RMSE values showing accurate predictions",
+        "Created clear visualizations demonstrating model performance",
+        "Built reusable ML pipeline for similar regression problems"
+      ],
+      "demo_video": "https://drive.google.com/file/d/1RNJNiCgI7pYplK7mkxByPfLusNpECi69/preview"
+    }
+  ],
+  "journey": [
+    {
+      "year": "2024",
+      "title": "Project Foundations",
+      "description": "Started coding and built small projects."
+    },
+    {
+      "year": "2025",
+      "title": "First Internship",
+      "description": "Interned at PhobosQ, worked on a blog project."
+    },
+    {
+      "year": "2025",
+      "title": "Real-World Solutions",
+      "description": "Built Smart Tourist Safety System website & published a paper."
+    }
+  ],
+  "certificates": [
+    {
+      "title": "VYUHA TECH 2.0 — National Level Hackathon",
+      "issuer": "CMR Institute of Technology",
+      "year": "2025",
+      "certificate_id": "V25CMRIT02",
+      "duration": "24 Hours (8th – 9th October 2025)",
+      "role": "Team Member — Developer",
+      "description": "Developed an AI-based tourist safety system using Geo-Fencing for real-time location tracking, unsafe-zone detection, and instant emergency alerts. Built as part of a 24-hour national level hackathon, focusing on public safety and smart surveillance solutions.",
+      "technologies": ["AI", "Geo-Fencing", "Real-Time Monitoring"],
+      "skills_gained": ["Problem Solving", "Team Collaboration", "Innovation", "Rapid Prototyping"]
+    },
+    {
+      "title": "AWS Fundamentals for Cloud Practitioners",
+      "issuer": "Nminds Academy, Erode",
+      "year": "August 2025",
+      "certificate_id": "10699282",
+      "duration": "18–19 Aug 2025",
+      "description": "Successfully completed a One Credit Course on AWS Cloud Fundamentals with practical training in core cloud services and real-time application deployment. Gained hands-on experience with AWS EC2, Route 53, and Elastic Load Balancer, along with deploying a web server in a live cloud environment. This training strengthened my understanding of cloud infrastructure, scalability, load balancing, and basic cloud security concepts.",
+      "skills": ["AWS", "EC2", "Route 53", "Load Balancer", "Cloud Computing", "Deployment"]
+    },
+    {
+      "title": "Certificate of Appreciation — Third Topper",
+      "issuer": "KPR Institute of Engineering and Technology",
+      "year": "2025",
+      "certificate_id": "SA/2024-2025/AN/03",
+      "academic_year": "2024-2025",
+      "position": "Third Topper",
+      "semester": "Even",
+      "description": "Certificate of Appreciation awarded for outstanding academic performance as Third Topper in the Even Semester of Academic Year 2024-2025. Your commitment, leadership, and active participation in representing your class and supporting all activities are highly valued and commendable."
+    }
+  ],
+  "learning_platforms": [
+    "Coursera",
+    "Udemy",
+    "freeCodeCamp",
+    "LeetCode"
+  ]
+}

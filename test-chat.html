@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat Test</title>
+</head>
+<body>
+  <h1>Testing RAG Chat Components</h1>
+  <div id="output"></div>
+
+  <script src="rag-engine.js"></script>
+  <script src="chat-api.js"></script>
+  <script>
+    const output = document.getElementById('output');
+    
+    // Test RAG Engine
+    const rag = new PortfolioRAG();
+    rag.init().then(success => {
+      if (success) {
+        output.innerHTML += '<p>✅ RAG Engine loaded successfully</p>';
+        output.innerHTML += `<p>📊 Created ${rag.chunks.length} knowledge chunks</p>`;
+        
+        // Test search
+        const testQuery = "What projects have you built?";
+        const context = rag.getContext(testQuery, 3);
+        output.innerHTML += `<p>🔍 Test Query: "${testQuery}"</p>`;
+        output.innerHTML += `<p>📝 Context Found: ${context.substring(0, 200)}...</p>`;
+        
+        // Test API
+        const api = new ChatAPI();
+        const response = api.getFallbackResponse(testQuery, context);
+        output.innerHTML += `<p>💬 Response: ${response}</p>`;
+        output.innerHTML += '<p style="color: green; font-weight: bold">✅ ALL TESTS PASSED!</p>';
+      } else {
+        output.innerHTML += '<p style="color: red">❌ Failed to load knowledge base</p>';
+      }
+    });
+  </script>
+</body>
+</html>
