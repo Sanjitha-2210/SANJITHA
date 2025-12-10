@@ -18,14 +18,14 @@ Your portfolio now has an **AI-powered chatbot** using **RAG (Retrieval-Augmente
 2. **`rag-engine.js`** - RAG engine for context retrieval and similarity search
 3. **`chat-api.js`** - API handler with Gemini integration + fallback responses
 4. **`chat-widget-styles.html`** - Standalone styles reference (for documentation)
-5. **`index2.html`** - Updated with integrated chat widget
+5. **`index.html`** - Updated with integrated chat widget
 
 ## 🚀 How to Use
 
 ### Current Setup (No API Key Needed):
 The chat is **ready to use immediately** with intelligent fallback responses!
 
-1. Open `index2.html` in your browser
+1. Open `index.html` in your browser
 2. Click the floating purple chat button (bottom-right)
 3. Ask questions like:
    - "Tell me about your projects"
@@ -55,7 +55,7 @@ Want even better responses? Enable Google Gemini AI:
 
 ### Step 2: Add API Key to Code
 
-In `index2.html`, find this section (around line 2000+):
+In `index.html`, find this section (around line 2000+):
 
 ```javascript
 // Optional: Allow API key setup for Gemini
@@ -101,7 +101,7 @@ The chat knows about:
 ## 🎨 Customization
 
 ### Change Chat Colors:
-Edit the CSS variables in `index2.html`:
+Edit the CSS variables in `index.html`:
 
 ```css
 .chat-button {
@@ -111,7 +111,7 @@ Edit the CSS variables in `index2.html`:
 ```
 
 ### Modify Quick Questions:
-Find this section in `index2.html`:
+Find this section in `index.html`:
 
 ```html
 <button class="quick-question-btn" data-question="Your custom question">
